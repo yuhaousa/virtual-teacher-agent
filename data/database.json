@@ -1,0 +1,190 @@
+{
+  "activeCourseId": "course-1",
+  "course": {
+    "id": "course-1",
+    "title": "Foundations Course",
+    "subject": "Science",
+    "gradeLevel": "6",
+    "teacherId": "teacher-1"
+  },
+  "courses": [
+    {
+      "id": "course-1",
+      "title": "Foundations Course",
+      "subject": "Science",
+      "gradeLevel": "6",
+      "teacherId": "teacher-1"
+    }
+  ],
+  "strategy": {
+    "objectives": "Help students understand the uploaded material and practice with short questions.",
+    "tone": "friendly",
+    "pacing": "balanced",
+    "assessmentStyle": "guided practice",
+    "teachingMethod": "Explain, show an example, ask a question, then give feedback.",
+    "guardrails": "Use age-appropriate language. Do not give final answers before offering a hint."
+  },
+  "materials": [
+    {
+      "id": "material-1",
+      "title": "Sample: Photosynthesis",
+      "text": "Photosynthesis is the process plants use to make food. Plants use sunlight, water, and carbon dioxide to produce glucose and oxygen. Chlorophyll in leaves captures light energy. The glucose gives the plant energy to grow, while oxygen is released into the air.",
+      "createdAt": "2026-07-08T10:31:26.620Z",
+      "courseId": "course-1"
+    }
+  ],
+  "resources": [],
+  "vectorIndex": {
+    "provider": "json-local",
+    "embeddingModel": "local-hash-embedding",
+    "courses": {
+      "course-1": {
+        "updatedAt": "2026-07-08T11:16:42.999Z",
+        "chunkCount": 1,
+        "chunks": [
+          {
+            "id": "material-1-chunk-0",
+            "courseId": "course-1",
+            "materialId": "material-1",
+            "materialTitle": "Sample: Photosynthesis",
+            "text": "Photosynthesis is the process plants use to make food. Plants use sunlight, water, and carbon dioxide to produce glucose and oxygen. Chlorophyll in leaves captures light energy. The glucose gives the plant energy to grow, while oxygen is released into the air.",
+            "embedding": [
+              0,
+              0,
+              0.09712858623572641,
+              0,
+              0,
+              0,
+              0,
+              0.19425717247145283,
+              0.19425717247145283,
+              0,
+              0.19425717247145283,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.09712858623572641,
+              0,
+              0,
+              0.09712858623572641,
+              0.29138575870717925,
+              0,
+              0,
+              0,
+              0,
+              0.09712858623572641,
+              0,
+              0.09712858623572641,
+              0,
+              0.38851434494290565,
+              0,
+              0.09712858623572641,
+              0,
+              0,
+              0.09712858623572641,
+              0,
+              0,
+              0.19425717247145283,
+              0,
+              0.19425717247145283,
+              0.09712858623572641,
+              0,
+              0.19425717247145283,
+              0.29138575870717925,
+              0.09712858623572641,
+              0,
+              0.48564293117863205,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0.29138575870717925,
+              0.19425717247145283,
+              0.09712858623572641,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "agentSetup": {
+    "runtime": "langgraph",
+    "packageName": "@langchain/langgraph",
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "embeddingModel": "local-hash-embedding",
+    "vectorStore": "json-local",
+    "retrievalTopK": 3,
+    "status": "ready-for-dev",
+    "notes": "Official LangGraph and vector-store dependencies are installed. Local JSON vector index is available now; ChromaDB and OpenAI embeddings are installed for the next production RAG step.",
+    "checklist": {
+      "langGraphInstalled": true,
+      "llmConfigured": false,
+      "vectorStoreConfigured": true,
+      "materialsIndexed": true,
+      "safetyReviewed": false
+    },
+    "updatedAt": "2026-07-08T11:16:42.999Z"
+  },
+  "students": {
+    "student-1": {
+      "id": "student-1",
+      "name": "Alex",
+      "gradeLevel": "6",
+      "strengths": [
+        "curiosity"
+      ],
+      "needsSupport": [
+        "explaining answers with evidence"
+      ],
+      "mastery": {
+        "photosynthesis": {
+          "score": 14,
+          "interactions": 1,
+          "lastAction": "scaffold",
+          "updatedAt": "2026-07-08T11:08:39.846Z"
+        },
+        "plants": {
+          "score": 14,
+          "interactions": 1,
+          "lastAction": "scaffold",
+          "updatedAt": "2026-07-08T11:16:43.129Z"
+        }
+      },
+      "messages": [
+        {
+          "role": "student",
+          "content": "What is photosynthesis?",
+          "createdAt": "2026-07-08T11:08:39.846Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Let's work through it together. I will make this smaller.\n\nBig idea: Sample: Photosynthesis: Photosynthesis is the process plants use to make food.\n\nExample: If the topic is photosynthesis, we can ask what it means, where it happens, and what evidence shows it is happening.\n\nYour turn: what is one word or phrase from that explanation that seems most important?",
+          "createdAt": "2026-07-08T11:08:39.846Z"
+        },
+        {
+          "role": "student",
+          "content": "What do plants use sunlight for?",
+          "createdAt": "2026-07-08T11:16:43.129Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Let's work through it together. I will make this smaller.\n\nBig idea: Sample: Photosynthesis: Photosynthesis is the process plants use to make food.\n\nExample: If the topic is plants, we can ask what it means, where it happens, and what evidence shows it is happening.\n\nYour turn: what is one word or phrase from that explanation that seems most important?",
+          "createdAt": "2026-07-08T11:16:43.129Z"
+        }
+      ]
+    }
+  }
+}

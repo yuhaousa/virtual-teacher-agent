@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K-12 AI Virtual Teacher</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section id="portal-screen" class="portal-screen" aria-label="Login portal">
+      <div class="portal-content">
+        <div class="brand-row">
+          <div class="brand-mark">AI</div>
+          <div>
+            <h1>Virtual Teacher</h1>
+            <p>K-12 learning support</p>
+          </div>
+        </div>
+
+        <div class="portal-copy">
+          <p class="eyebrow">Learning Portal</p>
+          <h2>Choose your workspace</h2>
+          <p>Teachers prepare materials and strategy. Students learn with the AI tutor using that teacher-approved content.</p>
+        </div>
+
+        <div class="role-grid">
+          <button id="teacher-login" class="role-card" type="button">
+            <span class="role-icon">T</span>
+            <strong>Teacher</strong>
+            <small>Upload materials, define strategy, and review class progress.</small>
+          </button>
+          <button id="student-login" class="role-card" type="button">
+            <span class="role-icon">S</span>
+            <strong>Student</strong>
+            <small>Ask questions, practice topics, and get personalized help.</small>
+          </button>
+          <button id="admin-login" class="role-card" type="button">
+            <span class="role-icon">A</span>
+            <strong>Support Admin</strong>
+            <small>Configure LangGraph agent setup, model settings, retrieval, and readiness checks.</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main id="app-shell" class="app-shell is-hidden">
+      <section id="admin-view" class="admin-workspace is-hidden" aria-label="Support admin workspace">
+        <aside class="teacher-sidebar" aria-label="Support admin menu">
+          <div class="sidebar-brand">
+            <div class="brand-mark">AI</div>
+            <div>
+              <h1>Support Admin</h1>
+              <p>LangGraph setup</p>
+            </div>
+          </div>
+
+          <nav class="teacher-nav" aria-label="Support admin sections">
+            <button class="nav-item is-active" type="button">
+              <span class="nav-icon">01</span>
+              <span>Agent Setup</span>
+            </button>
+          </nav>
+
+          <button class="ghost-button" type="button" data-logout>Switch Role</button>
+        </aside>
+
+        <section class="teacher-main" aria-label="Support admin main window">
+          <header class="teacher-main-header">
+            <div>
+              <p class="eyebrow">Agent Operations</p>
+              <h2>LangGraph Agent Setup</h2>
+            </div>
+            <div class="header-metrics">
+              <div>
+                <span>Runtime</span>
+                <strong id="admin-runtime-metric">Local</strong>
+              </div>
+              <div>
+                <span>Status</span>
+                <strong id="admin-status-metric">Draft</strong>
+              </div>
+            </div>
+          </header>
+
+          <div class="admin-grid">
+            <section class="panel-section">
+              <div class="section-heading">
+                <h2>Agent Configuration</h2>
+                <span id="agent-setup-status" class="status-pill">Saved</span>
+              </div>
+              <form id="agent-setup-form" class="form-grid">
+                <label>
+                  Runtime
+                  <select id="agent-runtime" name="runtime">
+                    <option value="local-graph">Local graph MVP</option>
+                    <option value="langgraph">Official LangGraph</option>
+                  </select>
+                </label>
+                <label>
+                  Package
+                  <input id="agent-package" name="packageName" type="text" autocomplete="off" />
+                </label>
+                <label>
+                  LLM Provider
+                  <select id="agent-provider" name="provider">
+                    <option value="openai">OpenAI</option>
+                    <option value="anthropic">Anthropic</option>
+                    <option value="local">Local model</option>
+                  </select>
+                </label>
+                <label>
+                  Model
+                  <input id="agent-model" name="model" type="text" autocomplete="off" />
+                </label>
+                <label>
+                  Embedding Model
+                  <input id="agent-embedding-model" name="embeddingModel" type="text" autocomplete="off" />
+                </label>
+                <label>
+                  Vector Store
+                  <select id="agent-vector-store" name="vectorStore">
+                    <option value="json-local">JSON local MVP</option>
+                    <option value="pgvector">Postgres pgvector</option>
+                    <option value="chroma">Chroma</option>
+                    <option value="pinecone">Pinecone</option>
+                  </select>
+                </label>
+                <label>
+                  Retrieval Top K
+                  <input id="agent-retrieval-top-k" name="retrievalTopK" type="number" min="1" max="10" />
+                </label>
+                <label>
+                  Status
+                  <select id="agent-status" name="status">
+                    <option value="draft">Draft</option>
+                    <option value="ready-for-dev">Ready for dev</option>
+                    <option value="ready-for-test">Ready for test</option>
+                    <option value="production-ready">Production ready</option>
+                  </select>
+                </label>
+                <label class="full-span">
+                  Setup notes
+                  <textarea id="agent-notes" name="notes" rows="4"></textarea>
+                </label>
+                <button type="submit" class="primary-button">Save Agent Setup</button>
+              </form>
+            </section>
+
+            <section class="panel-section">
+              <div class="section-heading">
+                <h2>Readiness Checklist</h2>
+                <span id="agent-readiness-score" class="status-pill">0%</span>
+              </div>
+              <form id="agent-checklist-form" class="checklist-form">
+                <label><input type="checkbox" name="langGraphInstalled" /> LangGraph package installed</label>
+                <label><input type="checkbox" name="llmConfigured" /> LLM provider configured</label>
+                <label><input type="checkbox" name="vectorStoreConfigured" /> Vector store configured</label>
+                <label><input type="checkbox" name="materialsIndexed" /> Materials indexed for retrieval</label>
+                <label><input type="checkbox" name="safetyReviewed" /> Safety prompts reviewed</label>
+              </form>
+              <div class="snapshot-list admin-setup-notes">
+                <div>
+                  <strong>Recommended next command</strong>
+                  <p>npm install @langchain/langgraph @langchain/core</p>
+                </div>
+                <div>
+                  <strong>Current app mode</strong>
+                  <p>The tutor is still using the local graph-style flow until the official LangGraph runtime is wired in.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel-section">
+              <div class="section-heading">
+                <h2>Vector Store</h2>
+                <span id="vector-index-status" class="status-pill">Not indexed</span>
+              </div>
+              <div class="snapshot-list">
+                <div>
+                  <strong>Provider</strong>
+                  <p id="vector-provider-text">JSON local MVP</p>
+                </div>
+                <div>
+                  <strong>Indexed chunks</strong>
+                  <p id="vector-chunk-text">0 chunks</p>
+                </div>
+              </div>
+              <div class="admin-actions">
+                <button id="rebuild-vector-index" class="primary-button" type="button">Rebuild Active Course Index</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <section id="teacher-view" class="teacher-admin is-hidden" aria-label="Teacher workspace">
+        <aside class="teacher-sidebar" aria-label="Teacher menu">
+          <div class="sidebar-brand">
+            <div class="brand-mark">AI</div>
+            <div>
+              <h1>Teacher Portal</h1>
+              <p>K-12 learning support</p>
+            </div>
+          </div>
+
+          <nav class="teacher-nav" aria-label="Teacher sections">
+            <button class="nav-item is-active" type="button" data-teacher-section="overview">
+              <span class="nav-icon">01</span>
+              <span>Overview</span>
+            </button>
+            <button class="nav-item" type="button" data-teacher-section="courses">
+              <span class="nav-icon">02</span>
+              <span>Courses</span>
+            </button>
+            <button class="nav-item" type="button" data-teacher-section="strategy">
+              <span class="nav-icon">03</span>
+              <span>Teaching Strategy</span>
+            </button>
+            <button class="nav-item" type="button" data-teacher-section="materials">
+              <span class="nav-icon">04</span>
+              <span>Training Materials</span>
+            </button>
+            <button class="nav-item" type="button" data-teacher-section="tools">
+              <span class="nav-icon">05</span>
+              <span>Teaching Tools</span>
+            </button>
+            <button class="nav-item" type="button" data-teacher-section="students">
+              <span class="nav-icon">06</span>
+              <span>Students</span>
+            </button>
+            <button class="nav-item" type="button" data-teacher-section="settings">
+              <span class="nav-icon">07</span>
+              <span>Settings</span>
+            </button>
+          </nav>
+
+          <button class="ghost-button" type="button" data-logout>Switch Role</button>
+        </aside>
+
+        <section class="teacher-main" aria-label="Teacher main window">
+          <header class="teacher-main-header">
+            <div>
+              <p class="eyebrow">Course Management</p>
+              <h2 id="teacher-section-title">Overview</h2>
+            </div>
+            <div class="header-metrics">
+              <div>
+                <span>Subject</span>
+                <strong id="teacher-metric-subject">Science</strong>
+              </div>
+              <div>
+                <span>Materials</span>
+                <strong id="teacher-metric-materials">0</strong>
+              </div>
+            </div>
+          </header>
+
+          <div class="teacher-content">
+            <section class="teacher-section" data-section-panel="overview">
+              <div class="overview-grid">
+                <article class="metric-card">
+                  <span>Active Course</span>
+                  <strong id="teacher-course-name">Foundations Course</strong>
+                </article>
+                <article class="metric-card">
+                  <span>Grade Level</span>
+                  <strong id="teacher-metric-grade">6</strong>
+                </article>
+                <article class="metric-card">
+                  <span>AI Strategy</span>
+                  <strong id="teacher-metric-tone">Friendly</strong>
+                </article>
+              </div>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h2>Class Snapshot</h2>
+                  <span class="status-pill">MVP</span>
+                </div>
+                <div class="snapshot-list">
+                  <div>
+                    <strong>Materials ready</strong>
+                    <p id="overview-materials-text">Your content is available to the student tutor.</p>
+                  </div>
+                  <div>
+                    <strong>Personalization active</strong>
+                    <p>The tutor adapts responses using the selected grade, tone, pacing, and student progress.</p>
+                  </div>
+                  <div>
+                    <strong>Next production step</strong>
+                    <p>Connect official LangGraph, embeddings, authentication, and persistent storage.</p>
+                  </div>
+                </div>
+              </section>
+            </section>
+
+            <section class="teacher-section is-hidden" data-section-panel="courses">
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h2>Courses</h2>
+                  <span id="course-count" class="status-pill">0</span>
+                </div>
+                <form id="course-form" class="form-grid">
+                  <label>
+                    Course title
+                    <input id="course-title-input" name="title" type="text" placeholder="e.g. Grade 6 Science" autocomplete="off" />
+                  </label>
+                  <label>
+                    Subject
+                    <input id="course-subject-input" name="subject" type="text" placeholder="e.g. Science" autocomplete="off" />
+                  </label>
+                  <label>
+                    Grade
+                    <input id="course-grade-input" name="gradeLevel" type="text" placeholder="e.g. 6" autocomplete="off" />
+                  </label>
+                  <button type="submit" class="primary-button">Add Course</button>
+                </form>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h2>Course Library</h2>
+                  <span class="status-pill">Active</span>
+                </div>
+                <div id="courses-list" class="courses-list"></div>
+              </section>
+            </section>
+
+            <section class="teacher-section is-hidden" data-section-panel="strategy">
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h2>Teaching Strategy</h2>
+                  <span id="strategy-status" class="status-pill">Saved</span>
+                </div>
+                <form id="strategy-form" class="form-grid">
+                  <label>
+                    Subject
+                    <input id="subject" name="subject" type="text" autocomplete="off" />
+                  </label>
+                  <label>
+                    Grade
+                    <input id="gradeLevel" name="gradeLevel" type="text" autocomplete="off" />
+                  </label>
+                  <label>
+                    Tone
+                    <select id="tone" name="tone">
+                      <option value="friendly">Friendly</option>
+                      <option value="encouraging">Encouraging</option>
+                      <option value="direct">Direct</option>
+                    </select>
+                  </label>
+                  <label>
+                    Pacing
+                    <select id="pacing" name="pacing">
+                      <option value="gentle">Gentle</option>
+                      <option value="balanced">Balanced</option>
+                      <option value="challenging">Challenging</option>
+                    </select>
+                  </label>
+                  <label class="full-span">
+                    Learning objectives
+                    <textarea id="objectives" name="objectives" rows="3"></textarea>
+                  </label>
+                  <label class="full-span">
+                    Teaching method
+                    <textarea id="teachingMethod" name="teachingMethod" rows="3"></textarea>
+                  </label>
+                  <button type="submit" class="primary-button">Save Strategy</button>
+                </form>
+              </section>
+            </section>
+
+            <section class="teacher-section is-hidden" data-section-panel="materials">
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h2>Training Materials</h2>
+                  <span id="material-count" class="status-pill">0</span>
+                </div>
+                <form id="material-form" class="stacked-form">
+                  <input id="material-course-id" name="courseId" type="hidden" />
+                  <label>
+                    Title
+                    <input id="material-title" name="title" type="text" placeholder="e.g. Photosynthesis chapter" autocomplete="off" />
+                  </label>
+                  <label>
+                    Upload material file
+                    <input id="material-file" name="file" type="file" accept=".pdf,.docx,.txt,.md,.markdown,.csv" />
+                  </label>
+                  <label>
+                    Material text or preview
+                    <textarea id="material-text" name="text" rows="8" placeholder="Upload PDF, DOCX, TXT, Markdown, CSV, or paste lesson notes here."></textarea>
+                  </label>
+                  <button type="submit" class="secondary-button">Add Material</button>
+                </form>
+                <div id="materials-list" class="materials-list"></div>
+              </section>
+            </section>
+
+            <section class="teacher-section is-hidden" data-section-panel="tools">
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h2>AI Teaching Tools</h2>
+                  <span id="resource-count" class="status-pill">0</span>
+                </div>
+                <div id="tools-hub" class="tool-launcher-grid">
+                  <button class="tool-launcher" type="button" data-tool-open="quiz">
+                    <span class="tool-launcher-icon">Q</span>
+                    <strong>Quiz Generator</strong>
+                    <small>Create short-answer and multiple-choice questions from uploaded materials.</small>
+                  </button>
+
+                  <button class="tool-launcher" type="button" data-tool-open="notes">
+                    <span class="tool-launcher-icon">N</span>
+                    <strong>Teaching Notes</strong>
+                    <small>Generate lesson notes, key points, vocabulary, and teaching flow.</small>
+                  </button>
+                </div>
+
+                <div id="tool-detail-quiz" class="tool-detail is-hidden" data-tool-detail="quiz">
+                  <div class="tool-detail-header">
+                    <button class="ghost-button" type="button" data-tools-back>Back to Tools</button>
+                    <div>
+                      <p class="eyebrow">Generator</p>
+                      <h3>Quiz Generator</h3>
+                    </div>
+                  </div>
+                  <form class="tool-form tool-form-wide" data-tool-form="quiz">
+                    <label>
+                      Topic
+                      <input name="topic" type="text" placeholder="e.g. photosynthesis" autocomplete="off" />
+                    </label>
+                    <label>
+                      Questions
+                      <input name="count" type="number" min="3" max="10" value="5" />
+                    </label>
+                    <button class="primary-button" type="submit">Generate Quiz</button>
+                  </form>
+                </div>
+
+                <div id="tool-detail-notes" class="tool-detail is-hidden" data-tool-detail="notes">
+                  <div class="tool-detail-header">
+                    <button class="ghost-button" type="button" data-tools-back>Back to Tools</button>
+                    <div>
+                      <p class="eyebrow">Generator</p>
+                      <h3>Teaching Notes</h3>
+                    </div>
+                  </div>
+                  <form class="tool-form tool-form-wide" data-tool-form="notes">
+                    <label>
+                      Topic
+                      <input name="topic" type="text" placeholder="e.g. plant energy" autocomplete="off" />
+                    </label>
+                    <button class="secondary-button" type="submit">Generate Notes</button>
+                  </form>
+                </div>
+              </section>
+
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h2>Generated Resources</h2>
+                  <span id="tool-status" class="status-pill">Ready</span>
+                </div>
+                <div id="resources-list" class="resources-list"></div>
+              </section>
+            </section>
+
+            <section class="teacher-section is-hidden" data-section-panel="students">
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h2>Students</h2>
+                  <span class="status-pill">1 active</span>
+                </div>
+                <div class="student-table">
+                  <div class="student-row student-row-head">
+                    <span>Name</span>
+                    <span>Grade</span>
+                    <span>Support Focus</span>
+                    <span>Status</span>
+                  </div>
+                  <div class="student-row">
+                    <span>Alex</span>
+                    <span>6</span>
+                    <span>Explaining answers with evidence</span>
+                    <span>Learning</span>
+                  </div>
+                </div>
+              </section>
+            </section>
+
+            <section class="teacher-section is-hidden" data-section-panel="settings">
+              <section class="panel-section">
+                <div class="section-heading">
+                  <h2>Settings</h2>
+                  <span class="status-pill">Local</span>
+                </div>
+                <div class="snapshot-list">
+                  <div>
+                    <strong>Storage</strong>
+                    <p>Current MVP data is stored in memory and resets when the server restarts.</p>
+                  </div>
+                  <div>
+                    <strong>AI Runtime</strong>
+                    <p>The tutor is using a local graph-style flow. Official LangGraph can be installed next.</p>
+                  </div>
+                </div>
+              </section>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <section id="student-view" class="student-panel is-hidden" aria-label="Student tutor">
+        <header class="student-header">
+          <div>
+            <p class="eyebrow">Student Workspace</p>
+            <h2 id="course-title">Foundations Course</h2>
+          </div>
+          <div class="student-actions">
+            <div class="header-metrics">
+              <div>
+                <span>Subject</span>
+                <strong id="metric-subject">Science</strong>
+              </div>
+              <div>
+                <span>Grade</span>
+                <strong id="metric-grade">6</strong>
+              </div>
+            </div>
+            <button class="ghost-button" type="button" data-logout>Switch Role</button>
+          </div>
+        </header>
+
+        <div class="workspace-grid">
+          <section class="chat-surface">
+            <div id="chat-log" class="chat-log" aria-live="polite"></div>
+            <form id="chat-form" class="chat-form">
+              <input id="chat-input" type="text" placeholder="Ask your AI teacher a question..." autocomplete="off" />
+              <button type="submit" class="send-button" aria-label="Send message">
+                <span>Send</span>
+              </button>
+            </form>
+          </section>
+
+          <aside class="progress-panel">
+            <div class="section-heading">
+              <h2>Progress</h2>
+              <span class="status-pill">Live</span>
+            </div>
+            <div id="progress-list" class="progress-list"></div>
+            <div class="strategy-preview">
+              <h3>Active Strategy</h3>
+              <p id="strategy-preview"></p>
+            </div>
+            <div class="sources-preview">
+              <h3>Latest Sources</h3>
+              <div id="sources-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
